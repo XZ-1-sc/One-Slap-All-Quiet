@@ -4,6 +4,7 @@ import time
 import tkinter as tk
 
 from dorm_art import draw_room, draw_spot
+from dorm_audio import Audio
 from dorm_rules import DAYS, Game
 
 
@@ -29,6 +30,7 @@ class App:
                            highlightthickness=0)
         self.c.pack()
         self.game = Game()
+        self.audio = Audio()
         self.selected = 0
         self.paused = False
         self.pressed = set()
@@ -45,6 +47,7 @@ class App:
         root.bind("<FocusOut>", self.focus_out)
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.c.focus_set()
+        self.audio.background(True)
         self.render(self.previous_time)
         self.frame()
 
@@ -79,6 +82,9 @@ class App:
             self.box(x, 44, x + 54, 79, fill)
             self.text(x + 27, 61, day[0], 15,
                       BG if done or active else MUTED, True, "center")
+        if self.audio.available:
+            label = "M  开启声音" if self.audio.muted else "M  静音"
+            self.text(928, 95, label, 14, MUTED, anchor="e")
 
         self.box(32, 112, 928, 146, PANEL)
         day_label, title, _ = DAYS[g.day - 1]
@@ -153,7 +159,7 @@ class App:
             self.room_state = room
             self.ui_state = None
         ui = (g.screen, g.day, g.noise, g.feedback, g.hits, g.misses,
-              g.escapes, g.score, self.selected, self.paused)
+              g.escapes, g.score, self.selected, self.paused, self.audio.muted)
         if self.ui_state != ui:
             self.c.delete("ui")
             self.header()
@@ -195,9 +201,17 @@ class App:
 
     def frame(self):
         now = time.monotonic()
-        running = self.game.screen == "play" and not self.paused
+        g = self.game
+        running = g.screen == "play" and not self.paused
         if running:
-            self.game.tick(now - self.previous_time)
+            escapes = g.escapes
+            g.tick(now - self.previous_time)
+            if g.escapes != escapes:
+                if g.screen == "lost":
+                    self.audio.background(False)
+                    self.audio.effect("lost_alarm")
+                else:
+                    self.audio.effect("alarm")
         self.previous_time = now
         if running or self.impact_spot is not None:
             if now >= self.impact_end:
@@ -216,6 +230,12 @@ class App:
             self.impact_spot = spot
             self.impact_good = g.hits > before[0]
             self.impact_end = time.monotonic() + 0.28
+            if g.screen != "play":
+                self.audio.background(False)
+            if self.impact_good:
+                self.audio.effect("hit" if g.screen == "play" else g.screen)
+            else:
+                self.audio.effect("lost_miss" if g.screen == "lost" else "miss")
         self.render(time.monotonic())
 
     def primary_action(self):
@@ -230,12 +250,16 @@ class App:
             return
         self.selected = 0
         self.impact_spot = None
+        self.audio.stop_effect()
+        self.audio.background(True)
         self.previous_time = time.monotonic()
         self.render(self.previous_time)
 
     def toggle_pause(self):
         if self.game.screen == "play":
             self.paused = not self.paused
+            self.audio.stop_effect()
+            self.audio.background(not self.paused)
             self.previous_time = time.monotonic()
             self.render(self.previous_time)
 
@@ -254,6 +278,11 @@ class App:
         self.pressed.add(key)
         if key == "Escape":
             self.toggle_pause()
+        elif key.lower() == "m" and self.audio.available:
+            self.audio.muted = not self.audio.muted
+            self.audio.stop_effect()
+            self.audio.background(self.game.screen in ("title", "play") and not self.paused)
+            self.render(time.monotonic())
         elif key in ("Return", "KP_Enter"):
             self.primary_action()
         elif self.game.screen == "play" and not self.paused:
@@ -300,6 +329,7 @@ class App:
 
     def close(self):
         self.root.after_cancel(self.timer)
+        self.audio.close()
         self.root.destroy()
 
 
