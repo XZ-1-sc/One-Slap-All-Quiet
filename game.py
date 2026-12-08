@@ -1,4 +1,4 @@
-"""《拖鞋止闹》图形入口。运行 python game.py 开始游戏。"""
+"""《一鞋定音》图形入口。运行 python game.py 开始游戏。"""
 
 import time
 import tkinter as tk
@@ -23,7 +23,7 @@ CENTERS = (181, 480, 779)
 class App:
     def __init__(self, root):
         self.root = root
-        root.title("拖鞋止闹 · 宿舍五日挑战")
+        root.title("一鞋定音 · 宿舍五日挑战")
         root.resizable(False, False)
         self.c = tk.Canvas(root, width=960, height=640, bg=BG,
                            highlightthickness=0)
@@ -67,7 +67,7 @@ class App:
 
     def header(self):
         g = self.game
-        self.text(32, 42, "拖鞋止闹", 40, INK, True)
+        self.text(32, 42, "一鞋定音", 40, INK, True)
         self.text(34, 84, "赶在全寝醒来前，拍停逃跑的闹钟。", 16, MUTED)
         self.text(928, 24, "宿舍五日挑战", 14, MUTED, anchor="e")
         for i, day in enumerate(DAYS):
