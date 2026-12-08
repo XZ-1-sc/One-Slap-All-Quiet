@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="description" content="赶在室友醒来前，用拖鞋拍停逃跑的闹钟。">
+  <title>一鞋定音 · One Slap, All Quiet</title>
+  <link rel="icon" type="image/png" href="./assets/open.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <main class="game" aria-label="一鞋定音">
+    <header class="masthead">
+      <div>
+        <p class="english" lang="en">One Slap, All Quiet</p>
+        <h1>一鞋定音</h1>
+      </div>
+      <div class="toolbar">
+        <button id="pause" class="utility" type="button" hidden>暂停 <kbd>Esc</kbd></button>
+        <button id="sound" class="utility" type="button" aria-pressed="false" disabled>
+          <span id="sound-label">声音开启</span> <kbd>M</kbd>
+        </button>
+      </div>
+    </header>
+
+    <section class="arena" aria-label="宿舍五日挑战">
+      <div class="dashboard">
+        <p id="scene-name" class="scene-name">清晨的宿舍</p>
+        <div class="noise">
+          <label for="noise-meter">惊醒值</label>
+          <meter id="noise-meter" min="0" max="100" value="0"></meter>
+          <span id="noise-number">0 / 100</span>
+        </div>
+      </div>
+
+      <div id="room" class="room">
+        <img id="room-image" class="room-image" src="./assets/room-1.png" width="896" height="308" alt="" draggable="false">
+        <img id="awake" class="awake" src="./assets/roommate-awake.png" alt="" draggable="false" hidden>
+        <img id="target" class="target" src="./assets/open.png" alt="" draggable="false">
+        <span id="impact" class="impact" aria-hidden="true"></span>
+      </div>
+
+      <div class="spots" aria-label="闹钟的三个藏身处">
+        <button type="button" data-spot="0" disabled><kbd>1</kbd> 床底</button>
+        <button type="button" data-spot="1" disabled><kbd>2</kbd> 书桌下</button>
+        <button type="button" data-spot="2" disabled><kbd>3</kbd> 纸箱旁</button>
+      </div>
+    </section>
+
+    <div class="week" aria-label="一周进度">
+      <ol id="days"><li>周一</li><li>周二</li><li>周三</li><li>周四</li><li>周五</li></ol>
+      <div class="counters">
+        <span id="daily" hidden></span>
+        <span id="score" hidden></span>
+      </div>
+    </div>
+
+    <section class="message" aria-label="游戏状态">
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <h2 id="headline">五个清晨，别吵醒上铺。</h2>
+        <p id="detail">等金色表盘露出再拍。拍空或漏拍会增加惊醒值，满 100 就输了。</p>
+      </div>
+      <button id="action" class="action" type="button" disabled>开始挑战 <kbd>Enter</kbd></button>
+    </section>
+    <p class="controls">点击藏身处或对应按钮拍击 <span class="keyboard">· <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 直接拍击 · <kbd>←</kbd> <kbd>→</kbd> 选位置，<kbd>空格</kbd> 拍击</span></p>
+    <noscript><p>请启用 JavaScript 后刷新，开始游戏。</p></noscript>
+  </main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 宿舍的闹钟会逃跑。它可能从床底、书桌下或纸箱旁探出头，留给你挥拖鞋的时间一天比一天短。赶在室友醒来前拍停 11 只闹钟，守住周一到周五的五个清晨。
 
-## 运行
+## 桌面版
 
 安装带 Tkinter 的 Python 3。项目在 Windows 上用 Python 3.10 和 Tk 8.6 验证过，无需安装第三方 Python 包。背景音乐和音效支持 Windows，其他系统可以静音游玩。
 
@@ -11,6 +11,20 @@ git clone https://github.com/XZ-1-sc/One-Slap-All-Quiet.git
 cd One-Slap-All-Quiet
 python game.py
 ```
+
+## 网页版
+
+在项目根目录运行以下命令，然后用浏览器打开 `http://localhost:8000/`。点击「开始挑战」后播放音乐。手机上可以直接点画面里的藏身处，或点下方的三个按钮。
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+### 发布到 GitHub Pages
+
+1. 将包含 `docs/` 的提交推送到 `main`。
+2. 在 GitHub 仓库进入 **Settings → Pages**。将 **Source** 设为 **Deploy from a branch**，选择 **main** 和 **/docs**，点击 **Save**。
+3. 部署完成后，在同一页点击 **Visit site**，把打开的网址发给其他玩家。
 
 ## 玩法
 
@@ -34,5 +48,9 @@ python game.py
 | [dorm_rules.py](dorm_rules.py) | 五日进度、计时、得分与胜负判定 |
 | [dorm_art.py](dorm_art.py) | 像素宿舍、闹钟和动画绘制 |
 | [dorm_audio.py](dorm_audio.py) | 背景音乐与音效的合成和播放 |
+| [docs/index.html](docs/index.html) | 网页游戏入口 |
+| [docs/game.js](docs/game.js) | 网页界面、键鼠和触控操作 |
+| [docs/rules.js](docs/rules.js) | 网页版的游戏规则 |
+| [docs/assets](docs/assets) | 从 Python 原版导出的像素画面和音频 |
 
 仓库还包含个人版和小组版课程设计报告。
